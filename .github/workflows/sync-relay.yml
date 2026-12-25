@@ -1,0 +1,34 @@
+name: Sync relay-entry from upstream
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Copy relay-entry files from upstream
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/Jonnyhlkw/free-home-line.git /tmp/up
+          cp /tmp/up/relay-entry/index.js ./index.js
+          cp /tmp/up/relay-entry/package.json ./package.json
+          cp /tmp/up/relay-entry/Dockerfile ./Dockerfile
+          cp /tmp/up/relay-entry/docker-compose.yml ./docker-compose.yml
+          cp /tmp/up/relay-entry/README.md ./README.md
+          cp /tmp/up/LICENSE ./LICENSE
+          cp /tmp/up/.gitignore ./.gitignore
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import relay-entry from Jonnyhlkw/free-home-line" || echo "no changes"
+          git push origin HEAD:main

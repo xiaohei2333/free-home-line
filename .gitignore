@@ -1,0 +1,17 @@
+# credentials — never commit
+.env
+lines.json
+scripts/creds*.json
+!scripts/creds-template.json
+*.pem
+*.key
+
+# runtime outputs
+scripts/out/
+scripts/*-results.json
+scripts/health-state*.json
+scripts/*.log
+__pycache__/
+
+# node
+node_modules/
